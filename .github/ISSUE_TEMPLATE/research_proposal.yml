@@ -1,0 +1,43 @@
+name: Research proposal
+description: Propose an architecture, tokenizer, data, or evaluation study
+body:
+  - type: dropdown
+    id: area
+    attributes:
+      label: Research area
+      options:
+        - Architecture
+        - Tokenization
+        - Data and licensing
+        - Training
+        - Evaluation
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: hypothesis
+    attributes:
+      label: Research question or hypothesis
+      description: State what you want to investigate and why.
+    validations:
+      required: true
+  - type: textarea
+    id: method
+    attributes:
+      label: Proposed method and baseline
+      description: Describe comparisons, controls, and measurements.
+    validations:
+      required: true
+  - type: textarea
+    id: data
+    attributes:
+      label: Data, licensing, and provenance
+      description: Identify candidate sources and how rights will be reviewed. Do not attach restricted data.
+  - type: textarea
+    id: resources
+    attributes:
+      label: Compute and other resources
+  - type: textarea
+    id: outcomes
+    attributes:
+      label: Expected outputs and limitations

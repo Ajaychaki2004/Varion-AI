@@ -1,0 +1,21 @@
+name: Feature request
+description: Propose a project, tooling, or documentation improvement
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem or need
+      description: What user or research need would this address?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed change
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidence, alternatives, and impact
+      description: Include research evidence or tradeoffs where relevant.

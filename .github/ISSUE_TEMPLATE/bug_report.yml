@@ -1,0 +1,31 @@
+name: Bug report
+description: Report a reproducible issue in project code or tooling
+body:
+  - type: markdown
+    attributes:
+      value: "For data provenance, licensing, or security concerns, use the relevant private contact route instead of posting sensitive material here."
+  - type: textarea
+    id: summary
+    attributes:
+      label: What happened?
+      description: Describe the issue and its impact.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Steps to reproduce
+      description: Include commands, configuration, and a minimal example where possible.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      description: OS, runtime, and relevant package versions.

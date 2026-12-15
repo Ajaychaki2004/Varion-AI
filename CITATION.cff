@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "If you use Varion AI research materials, please cite the relevant release or research report."
+title: "VARION AI: Independent Multilingual AI Research"
+abstract: "A Varion-led, community-driven initiative researching independently designed multilingual AI systems."
+authors:
+  - name: "Varion AI contributors"
+type: software
+version: "0.1.0"
+date-released: "2026-12-15"
+repository-code: "https://github.com/VarionDev/varion-ai"
+license: "NOASSERTION"
