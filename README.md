@@ -2,6 +2,12 @@
 
 **Foundation v0.1 · Independent Multilingual AI Research**
 
+Translations: [فارسی](README.fa.md) · [العربية](README.ar.md) · [Español](README.es.md)
+
+**Repository description:** Independent multilingual AI research from random initialization, with reproducible experiments for English, Persian, Arabic, and Spanish.
+
+**Topics:** `multilingual` · `nlp` · `transformer` · `persian` · `language-model` · `from-scratch`
+
 Varion AI is a Varion-led, globally collaborative research initiative exploring independently designed multilingual AI systems. The project brings researchers, machine learning engineers, developers, and students together to investigate model architectures and build reproducible experiments.
 
 Our first research program will study a small multilingual language model trained from random initialization. We will develop and evaluate our own architecture, tokenizer, data pipeline, and training process. We do not rely on pretrained model weights.
@@ -22,7 +28,11 @@ The first release is not intended to compete with commercial assistants or train
 
 ## Project status
 
-**Foundation / pre-implementation.** No model implementation, training corpus, or final license has been approved yet. Code, documentation, datasets, and model parameters may require different licensing decisions. See [Data and licensing](docs/datasets/README.md).
+**Foundation / early implementation.** The repository now has a smoke-test baseline and a tiny synthetic exercise corpus; neither is a research model or training corpus. Code is Apache-2.0, while documentation and synthetic demo text are CC BY 4.0. Future research datasets and model parameters require separate review. See [Data and licensing](docs/datasets/README.md) and [documentation license](LICENSE-DOCS.md).
+
+The first executable artifact is a deliberately small smoke demo, not a trained research model. It compares byte, BPE, and Unigram tokenization on short synthetic examples in the four pilot languages, then trains a tiny randomly initialized Transformer. The demo corpus is not suitable for language-quality claims.
+
+[Open the demo in Google Colab](https://colab.research.google.com/github/VarionDev/Varion-AI/blob/main/notebooks/varion_ai_demo.ipynb).
 
 ## Get involved
 
@@ -37,7 +47,12 @@ Start with [CONTRIBUTING.md](CONTRIBUTING.md), review the [roadmap](docs/roadmap
 - [Architecture overview](docs/architecture/overview.md)
 - [Data and licensing policy](docs/datasets/README.md)
 - [Reproducibility requirements](docs/experiments/README.md)
+- [Compute planning](docs/compute.md)
+- [Proposed starter issues](docs/initial-issues.md)
+- [GitHub settings proposal](docs/github-settings.md)
 - [Security policy](SECURITY.md)
+- [Run the Colab demo](notebooks/varion_ai_demo.ipynb)
+- [Community setup notes](docs/community.md)
 
 **Independent Research. Shared Intelligence. Global Collaboration.**
 

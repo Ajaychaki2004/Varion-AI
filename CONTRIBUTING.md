@@ -25,4 +25,4 @@ The project intends to use the Developer Certificate of Origin (DCO) for code co
 
 ## Licensing status
 
-No project-wide license has been finalized. Code, documentation, datasets, and model parameters may have separate licenses. Do not submit material unless you have the right to contribute it; contact maintainers if provenance or rights are unclear.
+Code is licensed under Apache-2.0. Project documentation and the synthetic demo corpus are licensed under CC BY 4.0; see [LICENSE-DOCS.md](LICENSE-DOCS.md). Model weights and any future externally sourced datasets require separate review and explicit licensing before release. Do not submit material unless you have the right to contribute it; contact maintainers if provenance or rights are unclear.

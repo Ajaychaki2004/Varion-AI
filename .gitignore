@@ -1,6 +1,7 @@
 # Python
 __pycache__/
 *.py[cod]
+*.egg-info/
 .venv/
 venv/
 
@@ -13,6 +14,7 @@ Thumbs.db
 # Experiment outputs and model artifacts
 checkpoints/
 outputs/
+data/generated/
 *.ckpt
 *.safetensors
 *.pt

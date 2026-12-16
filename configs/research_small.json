@@ -1,0 +1,13 @@
+{
+  "seed": 17,
+  "vocab_size": 2048,
+  "d_model": 512,
+  "n_heads": 8,
+  "n_layers": 6,
+  "seq_len": 256,
+  "batch_size": 16,
+  "steps": 1000,
+  "learning_rate": 0.0003,
+  "dropout": 0.1,
+  "status": "proposal_only_requires_dataset_and_compute_review"
+}
