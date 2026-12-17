@@ -84,6 +84,7 @@ def test_load_corpus_rejects_invalid_inputs(
 def test_cli_tokenization_and_train_smoke(tmp_path: Path) -> None:
     src_path = str(REPO_ROOT / "src")
     env = os.environ.copy()
+    env["PYTHONDONTWRITEBYTECODE"] = "1"
     existing_pythonpath = env.get("PYTHONPATH")
     env["PYTHONPATH"] = (
         f"{src_path}{os.pathsep}{existing_pythonpath}" if existing_pythonpath else src_path
