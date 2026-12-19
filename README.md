@@ -47,7 +47,7 @@ The first executable artifact is a deliberately small smoke demo, not a trained 
 
 ## Interactive tokenizer explorer
 
-The Gradio app lets visitors enter Persian, English, Arabic, or Spanish text and inspect BPE and Unigram tokenization. It trains the tokenizers on the repository's tiny synthetic exercise corpus when the app starts. This is a tokenizer engineering demo only; it does not generate text or demonstrate language-model quality. Inputs are limited to 4,000 characters to bound per-request processing and response size on shared demo hosting.
+The Gradio app lets visitors enter Persian, English, Arabic, or Spanish text and inspect BPE and Unigram tokenization. It reports token strings and IDs, decodes the IDs back to text, and shows whether the decoded result exactly matches the original input. It also reports the requested vocabulary target alongside the actual vocabulary size; a small training corpus may not contain enough distinct pieces to reach that target. Byte-level BPE token strings can look unusual because they represent byte values, so use the decoded-text field to inspect the reconstructed text. The app trains tokenizers on the repository's tiny synthetic exercise corpus when the app starts. This is a tokenizer engineering demo only; it does not generate text or demonstrate language-model quality. Inputs are limited to 4,000 characters to bound per-request processing and response size on shared demo hosting.
 
 To run locally:
 
