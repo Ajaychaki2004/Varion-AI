@@ -25,7 +25,7 @@ def _load_tokenizers(vocab_size: int):
 
 
 def analyze_text(text: str, vocab_size: int = 320) -> dict[str, Any]:
-    """Tokenize bounded input with BPE and Unigram models trained on the toy corpus."""
+    """Tokenize bounded input and report whether each tokenizer can reconstruct it."""
     if not text or not text.strip():
         raise ValueError("Enter some text before running the demo.")
     if len(text) > MAX_INPUT_CHARACTERS:
@@ -43,22 +43,43 @@ def analyze_text(text: str, vocab_size: int = 320) -> dict[str, Any]:
         "status": "experimental_smoke_demo",
         "warning": (
             "These tokenizers are trained on a tiny synthetic exercise corpus. "
-            "Counts are descriptive only and are not a quality evaluation."
+            "Counts are descriptive only and are not a quality evaluation. "
+            "The requested vocabulary size is a training target; the actual "
+            "vocabulary can be smaller when the corpus has too few useful pieces."
         ),
         "input": {
+            "original_text": text,
             "characters": character_count,
             "utf8_bytes": len(text.encode("utf-8")),
         },
+        "requested_vocabulary_size": vocab_size,
         "tokenizers": {},
     }
 
     for name, tokenizer in (("bpe", bpe), ("unigram", unigram)):
-        pieces = tokenizer.encode(text).tokens
+        encoding = tokenizer.encode(text)
+        decoded_text = tokenizer.decode(encoding.ids, skip_special_tokens=False)
+        actual_vocab_size = tokenizer.get_vocab_size()
+        unk_token_id = tokenizer.token_to_id("[UNK]")
+        unknown_token_count = (
+            encoding.ids.count(unk_token_id) if unk_token_id is not None else 0
+        )
+        round_trip_matches = decoded_text == text
         result["tokenizers"][name] = {
-            "vocabulary_size": tokenizer.get_vocab_size(),
-            "token_count": len(pieces),
-            "tokens_per_character": round(len(pieces) / max(1, character_count), 3),
-            "tokens": pieces,
+            "requested_vocabulary_size": vocab_size,
+            "vocabulary_size": actual_vocab_size,
+            "vocabulary_target_reached": actual_vocab_size >= vocab_size,
+            "vocabulary_shortfall": max(0, vocab_size - actual_vocab_size),
+            "token_count": len(encoding.ids),
+            "tokens_per_character": round(
+                len(encoding.ids) / max(1, character_count), 3
+            ),
+            "tokens": encoding.tokens,
+            "token_ids": encoding.ids,
+            "unknown_token_count": unknown_token_count,
+            "decoded_text": decoded_text,
+            "round_trip_matches": round_trip_matches,
+            "round_trip_status": "PASS" if round_trip_matches else "FAIL",
         }
 
     return result
