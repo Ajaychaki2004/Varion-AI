@@ -28,8 +28,8 @@ def train_bpe(texts: list[str], vocab_size: int = 128) -> Tokenizer:
 
 def train_unigram(texts: list[str], vocab_size: int = 128) -> Tokenizer:
     tokenizer = Tokenizer(models.Unigram())
-    tokenizer.pre_tokenizer = pre_tokenizers.Metaspace()
-    tokenizer.decoder = decoders.Metaspace()
+    tokenizer.pre_tokenizer = pre_tokenizers.Metaspace(replacement="▁", prepend_scheme="never")
+    tokenizer.decoder = decoders.Metaspace(replacement="▁", prepend_scheme="never")
     trainer = trainers.UnigramTrainer(
         vocab_size=vocab_size,
         special_tokens=["[UNK]"],
