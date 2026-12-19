@@ -32,6 +32,20 @@ python -m varion_ai.train          # writes outputs/demo/{tokenizer.json,model.p
 
 `outputs/` is git-ignored. Do not commit generated files or model weights.
 
+## Picking an issue
+
+Open issues are grouped into milestones that mirror the phases in [docs/roadmap.md](docs/roadmap.md).
+
+| Label | Meaning |
+|---|---|
+| `good first issue` | Small, self-contained task for a first contribution |
+| `Intermediate` | Moderate scope; some familiarity with the codebase helps |
+| `Advanced` | Larger design or engineering task; discuss the approach in the issue first |
+| `help wanted` | Maintainers welcome outside help |
+| `research`, `data`, `tokenization`, `tests`, `infra`, `documentation` | Area of the work |
+
+To take an issue, comment on it with a short note on how you plan to approach it and wait for a maintainer to assign it to you. If an issue has been assigned and shows no activity for about two weeks, a maintainer may ask whether you still plan to work on it and may reassign it. You are welcome to open a draft pull request early to get feedback.
+
 ## Before starting
 
 1. Open or select an issue describing the problem.
