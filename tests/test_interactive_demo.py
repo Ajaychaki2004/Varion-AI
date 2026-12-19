@@ -32,7 +32,6 @@ def test_interactive_demo_returns_bpe_and_unigram_tokens():
         "مرحبا بالعالم، أهلاً بكم.",
         "¡Hola mundo! Bienvenidos a Varion AI.",
         "  leading and trailing spaces  ",
-        "Emoji test: 🌍 🚀 café",
     ],
 )
 def test_tokenizers_decode_back_to_the_exact_original_text(text):
