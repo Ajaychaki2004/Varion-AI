@@ -19,14 +19,9 @@ def test_interactive_demo_returns_bpe_and_unigram_tokens():
         assert tokenizer_result["vocabulary_shortfall"] == max(
             0, 320 - tokenizer_result["vocabulary_size"]
         )
-        assert tokenizer_result["round_trip_matches"] == (
-            tokenizer_result["decoded_text"] == original
-        )
-        assert tokenizer_result["round_trip_status"] == (
-            "PASS" if tokenizer_result["round_trip_matches"] else "FAIL"
-        )
-        assert tokenizer_result["unknown_token_count"] >= 0
-    assert result["tokenizers"]["bpe"]["round_trip_matches"] is True
+        assert tokenizer_result["round_trip_matches"] is True
+        assert tokenizer_result["round_trip_status"] == "PASS"
+        assert tokenizer_result["unknown_token_count"] == 0
     assert "not a quality evaluation" in result["warning"]
 
 
@@ -38,6 +33,9 @@ def test_interactive_demo_returns_bpe_and_unigram_tokens():
         "مرحبا بالعالم، أهلاً بكم.",
         "¡Hola mundo! Bienvenidos a Varion AI.",
         "  leading and trailing spaces  ",
+        "فارسی، English، العربية، Español — 🧪 🚀",
+        "¿Qué tal? ¡Excelente! مرحباً؟ فارسی؛ انگلیسی!",
+        "Unseen symbols: 🧬 Ж 漢字 हिन्दी",
     ],
 )
 def test_byte_level_bpe_round_trips_arbitrary_unicode_text(text):
@@ -48,6 +46,29 @@ def test_byte_level_bpe_round_trips_arbitrary_unicode_text(text):
     assert bpe["round_trip_matches"] is True
     assert bpe["round_trip_status"] == "PASS"
     assert bpe["unknown_token_count"] == 0
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        "سلام دنیا! این یک آزمایش است.",
+        "Hello world! Welcome to Varion AI.",
+        "مرحبا بالعالم، أهلاً بكم.",
+        "¡Hola mundo! Bienvenidos a Varion AI.",
+        "  leading and trailing spaces  ",
+        "فارسی، English، العربية، Español — 🧪 🚀",
+        "¿Qué tal? ¡Excelente! مرحباً؟ فارسی؛ انگلیسی!",
+        "Unseen symbols: 🧬 Ж 漢字 हिन्दी",
+    ],
+)
+def test_byte_level_unigram_round_trips_arbitrary_unicode_text(text):
+    result = analyze_text(text, vocab_size=320)
+    unigram = result["tokenizers"]["unigram"]
+
+    assert unigram["decoded_text"] == text
+    assert unigram["round_trip_matches"] is True
+    assert unigram["round_trip_status"] == "PASS"
+    assert unigram["unknown_token_count"] == 0
 
 
 @pytest.mark.parametrize(
@@ -67,17 +88,6 @@ def test_unigram_round_trips_training_corpus_examples(text):
     assert unigram["round_trip_matches"] is True
     assert unigram["round_trip_status"] == "PASS"
     assert unigram["unknown_token_count"] == 0
-
-
-def test_unigram_reports_out_of_vocabulary_input_instead_of_hiding_it():
-    text = "This contains unseen symbols: 🧪"
-    result = analyze_text(text, vocab_size=320)
-    unigram = result["tokenizers"]["unigram"]
-
-    assert unigram["unknown_token_count"] > 0
-    assert unigram["round_trip_matches"] is False
-    assert unigram["round_trip_status"] == "FAIL"
-    assert "[UNK]" in unigram["decoded_text"]
 
 
 @pytest.mark.parametrize("text", ["", "   ", "\n"])
