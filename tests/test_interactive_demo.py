@@ -8,10 +8,40 @@ def test_interactive_demo_returns_bpe_and_unigram_tokens():
 
     assert result["status"] == "experimental_smoke_demo"
     assert result["input"]["utf8_bytes"] > 0
+    assert result["input"]["original_text"] == "سلام دنیا! Welcome to Varion AI."
+    assert result["requested_vocabulary_size"] == 320
     assert set(result["tokenizers"]) == {"bpe", "unigram"}
-    assert result["tokenizers"]["bpe"]["tokens"]
-    assert result["tokenizers"]["unigram"]["tokens"]
+    for tokenizer_result in result["tokenizers"].values():
+        assert tokenizer_result["tokens"]
+        assert tokenizer_result["token_ids"]
+        assert tokenizer_result["decoded_text"] == result["input"]["original_text"]
+        assert tokenizer_result["round_trip_matches"] is True
+        assert tokenizer_result["round_trip_status"] == "PASS"
+        assert tokenizer_result["vocabulary_size"] > 0
+        assert tokenizer_result["vocabulary_shortfall"] == max(
+            0, 320 - tokenizer_result["vocabulary_size"]
+        )
     assert "not a quality evaluation" in result["warning"]
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        "سلام دنیا! این یک آزمایش است.",
+        "Hello world! Welcome to Varion AI.",
+        "مرحبا بالعالم، أهلاً بكم.",
+        "¡Hola mundo! Bienvenidos a Varion AI.",
+        "  leading and trailing spaces  ",
+        "Emoji test: 🌍 🚀 café",
+    ],
+)
+def test_tokenizers_decode_back_to_the_exact_original_text(text):
+    result = analyze_text(text, vocab_size=320)
+
+    for tokenizer_result in result["tokenizers"].values():
+        assert tokenizer_result["decoded_text"] == text
+        assert tokenizer_result["round_trip_matches"] is True
+        assert tokenizer_result["round_trip_status"] == "PASS"
 
 
 @pytest.mark.parametrize("text", ["", "   ", "\n"])
