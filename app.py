@@ -12,14 +12,23 @@ sys.path.insert(0, str(ROOT / "src"))
 
 from varion_ai.interactive_demo import analyze_text  # noqa: E402
 
-
 DESCRIPTION = """
 Compare BPE and Unigram tokenization on Persian, English, Arabic, or Spanish text.
 
 **Research note:** the tokenizers are trained at runtime on Varion AI's tiny synthetic
 exercise corpus. This is an engineering smoke demo, not a trained language model,
 translation system, or tokenizer quality benchmark.
+
+**Input limit:** 4,000 characters per request to keep the shared demo responsive.
 """
+
+
+def run_analysis(text: str, vocab_size: int):
+    """Translate expected input-validation failures into user-facing Gradio errors."""
+    try:
+        return analyze_text(text, vocab_size)
+    except ValueError as exc:
+        raise gr.Error(str(exc)) from exc
 
 
 with gr.Blocks(title="Varion AI · Tokenizer Explorer", theme=gr.themes.Soft()) as demo:
@@ -32,12 +41,14 @@ with gr.Blocks(title="Varion AI · Tokenizer Explorer", theme=gr.themes.Soft()) 
                 label="Your text",
                 placeholder="سلام دنیا! Welcome to Varion AI.",
                 lines=5,
+                max_length=4000,
             )
             vocab_size = gr.Slider(
                 minimum=256,
                 maximum=1024,
                 value=320,
                 step=32,
+                precision=0,
                 label="Tokenizer vocabulary size",
             )
             run_button = gr.Button("Analyze tokens", variant="primary")
@@ -55,12 +66,12 @@ with gr.Blocks(title="Varion AI · Tokenizer Explorer", theme=gr.themes.Soft()) 
     )
 
     run_button.click(
-        fn=analyze_text,
+        fn=run_analysis,
         inputs=[text_input, vocab_size],
         outputs=result,
     )
     text_input.submit(
-        fn=analyze_text,
+        fn=run_analysis,
         inputs=[text_input, vocab_size],
         outputs=result,
     )
@@ -73,4 +84,4 @@ with gr.Blocks(title="Varion AI · Tokenizer Explorer", theme=gr.themes.Soft()) 
 
 
 if __name__ == "__main__":
-    demo.launch()
+    demo.launch(show_error=False)
