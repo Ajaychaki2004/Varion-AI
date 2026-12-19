@@ -58,7 +58,7 @@ python -m pip install -r requirements.txt
 python app.py
 ```
 
-To publish this repository as a Hugging Face Space, create a new Space with the **Gradio** SDK and connect it to this GitHub repository. The Space configuration is declared in this README's metadata. A CPU Space is sufficient for this tokenizer-only demo; no model weights or GPU are required.
+To publish the app, create a new Hugging Face Space with the **Gradio** SDK, then push this repository to the Space's Git remote (or configure a GitHub Actions workflow to sync the repositories). The Space configuration is declared in this README's metadata. A CPU Space is sufficient for this tokenizer-only demo; no model weights or GPU are required.
 
 ## Get involved
 
