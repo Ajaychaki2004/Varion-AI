@@ -60,6 +60,10 @@ def analyze_text(text: str, vocab_size: int = 320) -> dict[str, Any]:
         encoding = tokenizer.encode(text)
         decoded_text = tokenizer.decode(encoding.ids, skip_special_tokens=False)
         actual_vocab_size = tokenizer.get_vocab_size()
+        unk_token_id = tokenizer.token_to_id("[UNK]")
+        unknown_token_count = (
+            encoding.ids.count(unk_token_id) if unk_token_id is not None else 0
+        )
         round_trip_matches = decoded_text == text
         result["tokenizers"][name] = {
             "requested_vocabulary_size": vocab_size,
@@ -72,6 +76,7 @@ def analyze_text(text: str, vocab_size: int = 320) -> dict[str, Any]:
             ),
             "tokens": encoding.tokens,
             "token_ids": encoding.ids,
+            "unknown_token_count": unknown_token_count,
             "decoded_text": decoded_text,
             "round_trip_matches": round_trip_matches,
             "round_trip_status": "PASS" if round_trip_matches else "FAIL",
