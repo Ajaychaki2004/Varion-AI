@@ -16,10 +16,11 @@ DESCRIPTION = """
 Compare BPE and Unigram tokenization on Persian, English, Arabic, or Spanish text.
 
 **What you can inspect:** token strings, token IDs, decoded text, exact round-trip
-status, unknown-token count, and requested versus actual vocabulary size. Byte-level
-BPE tokens may look like encoded byte symbols; the decoded text is the readable
-reconstruction. Unigram can emit `[UNK]` for characters or pieces absent from its
-training vocabulary; a failed round trip is reported rather than silently concealed.
+status, unknown-token count, and requested versus actual vocabulary size. Both
+tokenizers use byte-level input coverage, so unseen Unicode characters can be
+represented through their UTF-8 bytes rather than being replaced by [UNK].
+Byte-level token strings may look like encoded byte symbols; use the decoded-text
+field to inspect the readable reconstruction.
 
 **Research note:** the tokenizers are trained at runtime on Varion AI's tiny synthetic
 exercise corpus. This is an engineering smoke demo, not a trained language model,
