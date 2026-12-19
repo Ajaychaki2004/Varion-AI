@@ -11,6 +11,7 @@ from varion_ai.tokenization import train_bpe, train_unigram
 
 _REPO_ROOT = Path(__file__).resolve().parents[2]
 _CORPUS_PATH = _REPO_ROOT / "data" / "demo_multilingual.jsonl"
+MAX_INPUT_CHARACTERS = 4000
 
 
 @lru_cache(maxsize=8)
@@ -24,9 +25,15 @@ def _load_tokenizers(vocab_size: int):
 
 
 def analyze_text(text: str, vocab_size: int = 320) -> dict[str, Any]:
-    """Tokenize one input with BPE and Unigram models trained on the toy corpus."""
+    """Tokenize bounded input with BPE and Unigram models trained on the toy corpus."""
     if not text or not text.strip():
         raise ValueError("Enter some text before running the demo.")
+    if len(text) > MAX_INPUT_CHARACTERS:
+        raise ValueError(
+            f"Input must be {MAX_INPUT_CHARACTERS} characters or fewer."
+        )
+    if isinstance(vocab_size, bool) or not isinstance(vocab_size, int):
+        raise ValueError("vocab_size must be an integer.")
     if not 256 <= vocab_size <= 1024:
         raise ValueError("vocab_size must be between 256 and 1024.")
 
