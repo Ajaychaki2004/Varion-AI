@@ -2,7 +2,7 @@
 title: Varion AI Tokenizer Explorer
 emoji: 🧪
 colorFrom: green
-colorTo: emerald
+colorTo: green
 sdk: gradio
 sdk_version: 5.49.1
 app_file: app.py
@@ -47,7 +47,7 @@ The first executable artifact is a deliberately small smoke demo, not a trained 
 
 ## Interactive tokenizer explorer
 
-The Gradio app lets visitors enter Persian, English, Arabic, or Spanish text and inspect BPE and Unigram tokenization. It trains the tokenizers on the repository's tiny synthetic exercise corpus when the app starts. This is a tokenizer engineering demo only; it does not generate text or demonstrate language-model quality.
+The Gradio app lets visitors enter Persian, English, Arabic, or Spanish text and inspect BPE and Unigram tokenization. It trains the tokenizers on the repository's tiny synthetic exercise corpus when the app starts. This is a tokenizer engineering demo only; it does not generate text or demonstrate language-model quality. Inputs are limited to 4,000 characters to bound per-request processing and response size on shared demo hosting.
 
 To run locally:
 
