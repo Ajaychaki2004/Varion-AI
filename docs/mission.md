@@ -5,7 +5,7 @@
 **Repository:** `VarionDev/varion-ai`  
 **Project type:** Independent multilingual AI research  
 **Governance:** Varion-led, community-driven  
-**Status:** Foundation / pre-implementation  
+**Status:** Foundation / early implementation  
 **Working language:** English
 
 ## Mission

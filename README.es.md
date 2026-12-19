@@ -8,7 +8,9 @@ Los idiomas piloto iniciales son inglés, persa, árabe y español. El trabajo c
 
 ## Estado
 
-El repositorio está en fase de fundación, antes de la implementación de investigación. La pequeña demostración sirve para comprobar la ejecución del código y comparar tokenización preliminar con texto sintético; no demuestra calidad lingüística.
+El repositorio está en fase de fundación e implementación temprana. Por ahora hay una línea base de prueba de humo (smoke test) y un corpus sintético diminuto; ninguno es un modelo de investigación ni un corpus de entrenamiento. La demostración compara tokenización por bytes, BPE y Unigram con frases sintéticas breves en los cuatro idiomas piloto y luego entrena un Transformer pequeño desde pesos aleatorios. No demuestra calidad lingüística.
+
+[Abrir la demostración en Google Colab](https://colab.research.google.com/github/VarionDev/Varion-AI/blob/main/notebooks/varion_ai_demo.ipynb)
 
 ## Participación
 
