@@ -1,3 +1,14 @@
+---
+title: Varion AI Tokenizer Explorer
+emoji: 🧪
+colorFrom: green
+colorTo: green
+sdk: gradio
+sdk_version: 5.49.1
+app_file: app.py
+pinned: false
+---
+
 # VARION AI
 
 **Foundation v0.1 · Independent Multilingual AI Research**
@@ -33,6 +44,21 @@ The first release is not intended to compete with commercial assistants or train
 The first executable artifact is a deliberately small smoke demo, not a trained research model. It compares byte, BPE, and Unigram tokenization on short synthetic examples in the four pilot languages, then trains a tiny randomly initialized Transformer. The demo corpus is not suitable for language-quality claims.
 
 [Open the demo in Google Colab](https://colab.research.google.com/github/VarionDev/Varion-AI/blob/main/notebooks/varion_ai_demo.ipynb).
+
+## Interactive tokenizer explorer
+
+The Gradio app lets visitors enter Persian, English, Arabic, or Spanish text and inspect BPE and Unigram tokenization. It trains the tokenizers on the repository's tiny synthetic exercise corpus when the app starts. This is a tokenizer engineering demo only; it does not generate text or demonstrate language-model quality. Inputs are limited to 4,000 characters to bound per-request processing and response size on shared demo hosting.
+
+To run locally:
+
+```bash
+python -m venv .venv
+# Activate the environment, then:
+python -m pip install -r requirements.txt
+python app.py
+```
+
+To publish the app, create a new Hugging Face Space with the **Gradio** SDK, then push this repository to the Space's Git remote (or configure a GitHub Actions workflow to sync the repositories). The Space configuration is declared in this README's metadata. A CPU Space is sufficient for this tokenizer-only demo; no model weights or GPU are required.
 
 ## Get involved
 
