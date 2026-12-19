@@ -29,6 +29,7 @@ def train_bpe(texts: list[str], vocab_size: int = 128) -> Tokenizer:
 def train_unigram(texts: list[str], vocab_size: int = 128) -> Tokenizer:
     tokenizer = Tokenizer(models.Unigram())
     tokenizer.pre_tokenizer = pre_tokenizers.Metaspace()
+    tokenizer.decoder = decoders.Metaspace()
     trainer = trainers.UnigramTrainer(
         vocab_size=vocab_size,
         special_tokens=["[UNK]"],
@@ -48,6 +49,7 @@ def compare(
     }
     report: dict[str, Any] = {
         "warning": "Descriptive smoke-demo counts only; not a tokenizer quality evaluation.",
+        "requested_vocab_size": vocab_size,
         "texts": len(texts),
         "utf8_bytes": {"tokens": sum(len(text.encode("utf-8")) for text in texts)},
         "tokenizers": {},
