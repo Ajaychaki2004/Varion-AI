@@ -10,7 +10,7 @@ import gradio as gr
 ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT / "src"))
 
-from varion_ai.interactive_demo import analyze_text
+from varion_ai.interactive_demo import analyze_text  # noqa: E402
 
 
 DESCRIPTION = """
