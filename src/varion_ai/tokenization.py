@@ -27,13 +27,19 @@ def train_bpe(texts: list[str], vocab_size: int = 128) -> Tokenizer:
 
 
 def train_unigram(texts: list[str], vocab_size: int = 128) -> Tokenizer:
+    """Train Unigram over the complete byte-level alphabet.
+
+    Seeding the alphabet with all ByteLevel symbols means unseen Unicode
+    characters can still be represented as UTF-8 bytes instead of [UNK].
+    """
     tokenizer = Tokenizer(models.Unigram())
-    tokenizer.pre_tokenizer = pre_tokenizers.Metaspace(replacement="▁", prepend_scheme="never")
-    tokenizer.decoder = decoders.Metaspace(replacement="▁", prepend_scheme="never")
+    tokenizer.pre_tokenizer = pre_tokenizers.ByteLevel(add_prefix_space=False)
+    tokenizer.decoder = decoders.ByteLevel()
     trainer = trainers.UnigramTrainer(
         vocab_size=vocab_size,
         special_tokens=["[UNK]"],
         unk_token="[UNK]",
+        initial_alphabet=pre_tokenizers.ByteLevel.alphabet(),
     )
     tokenizer.train_from_iterator(texts, trainer=trainer)
     return tokenizer
