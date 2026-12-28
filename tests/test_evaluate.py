@@ -61,7 +61,7 @@ def test_split_corpus_validation():
         split_corpus(rows, val_fraction=0.0)
     with pytest.raises(ValueError, match="val_fraction"):
         split_corpus(rows, val_fraction=1.0)
-    with pytest.raises(ValueError, match="at least 2 rows"):
+    with pytest.raises(ValueError, match="at least 2 distinct texts"):
         split_corpus([{"language": "en", "text": "only one"}], val_fraction=0.5)
 
 
