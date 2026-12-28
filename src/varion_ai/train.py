@@ -5,6 +5,7 @@ from __future__ import annotations
 import argparse
 import json
 import random
+import uuid
 from pathlib import Path
 
 import torch
@@ -79,11 +80,17 @@ def main() -> None:
         optimizer.step()
         final_loss = float(loss.detach().cpu())
     args.output.mkdir(parents=True, exist_ok=True)
+    run_id = uuid.uuid4().hex
     tokenizer.save(str(args.output / "tokenizer.json"))
     torch.save(model.state_dict(), args.output / "model.pt")
+    val_path = args.output / "val.jsonl"
     if val_rows:
-        save_corpus(val_rows, args.output / "val.jsonl")
+        save_corpus(val_rows, val_path)
+    else:
+        val_path.unlink(missing_ok=True)
+    (args.output / "evaluation.json").unlink(missing_ok=True)
     metadata = {
+        "run_id": run_id,
         "status": "smoke_demo_only",
         "seed": seed,
         "device": str(device),

@@ -174,12 +174,13 @@ def _resolve_model_config(
 ) -> dict[str, Any]:
     if config_path is not None:
         raw = json.loads(config_path.read_text(encoding="utf-8"))
+        seq_len = raw["max_seq_len"] if "max_seq_len" in raw else raw["seq_len"]
         return {
             "vocab_size": vocab_size,
             "d_model": int(raw["d_model"]),
             "n_heads": int(raw["n_heads"]),
             "n_layers": int(raw["n_layers"]),
-            "max_seq_len": int(raw.get("max_seq_len", raw["seq_len"])),
+            "max_seq_len": int(seq_len),
             "dropout": float(raw.get("dropout", 0.0)),
         }
 
@@ -223,6 +224,16 @@ def main() -> None:
     if data_path is None:
         raise ValueError("Provide --data pointing to a held-out evaluation JSONL file")
 
+    run_data: dict[str, Any] | None = None
+    if checkpoint_dir is not None:
+        run_path = checkpoint_dir / "run.json"
+        if run_path.exists():
+            run_data = json.loads(run_path.read_text(encoding="utf-8"))
+            if args.data is None and run_data.get("val_examples") == 0:
+                raise ValueError(
+                    "Checkpoint run has no held-out validation split; pass --data explicitly"
+                )
+
     rows = load_corpus(data_path)
     tokenizer = Tokenizer.from_file(str(tokenizer_path))
     model_config = _resolve_model_config(
@@ -244,6 +255,8 @@ def main() -> None:
     model.load_state_dict(state_dict)
 
     report = evaluate_rows(model, tokenizer, rows, device=device, data_source=str(data_path))
+    if run_data is not None and "run_id" in run_data:
+        report["run_id"] = run_data["run_id"]
     save_evaluation_report(report, output_path)
     print(json.dumps(report, ensure_ascii=False, indent=2, allow_nan=False))
 

@@ -10,7 +10,12 @@ import torch
 from torch.nn import functional as F
 
 from varion_ai.corpus import load_corpus, split_corpus
-from varion_ai.evaluate import compute_perplexity, evaluate_rows, save_evaluation_report
+from varion_ai.evaluate import (
+    _resolve_model_config,
+    compute_perplexity,
+    evaluate_rows,
+    save_evaluation_report,
+)
 from varion_ai.model import TinyTransformerLM
 from varion_ai.tokenization import train_bpe
 
@@ -227,6 +232,7 @@ def test_cli_train_split_and_evaluate_integration(tmp_path: Path):
 
     assert eval_output.exists()
     eval_report = json.loads(eval_output.read_text(encoding="utf-8"))
+    assert eval_report["run_id"] == run_meta["run_id"]
     assert "warning" in eval_report
     evaluation = eval_report["evaluation"]
     assert math.isfinite(evaluation["overall_loss"])
@@ -235,3 +241,112 @@ def test_cli_train_split_and_evaluate_integration(tmp_path: Path):
     for lang_metrics in evaluation["languages"].values():
         assert math.isfinite(lang_metrics["loss"])
         assert math.isfinite(lang_metrics["perplexity"])
+
+
+@pytest.mark.parametrize("line", ["[]\n", '{"language": "en", "text": 123}\n'])
+def test_load_corpus_rejects_invalid_row_types(tmp_path: Path, line: str):
+    corpus_path = tmp_path / "bad_types.jsonl"
+    corpus_path.write_text(line, encoding="utf-8")
+    with pytest.raises(ValueError, match="line 1"):
+        load_corpus(corpus_path)
+
+
+def test_split_corpus_keeps_duplicate_texts_together():
+    rows = [
+        {"language": "en", "text": "repeated"},
+        {"language": "en", "text": "repeated"},
+        {"language": "en", "text": "unique"},
+    ]
+    train_rows, val_rows = split_corpus(rows, val_fraction=0.5, seed=17)
+    assert {r["text"] for r in train_rows}.isdisjoint({r["text"] for r in val_rows})
+
+    with pytest.raises(ValueError, match="at least 2 distinct texts"):
+        split_corpus(rows[:2], val_fraction=0.5)
+
+
+def test_resolve_model_config_accepts_max_seq_len_without_seq_len(tmp_path: Path):
+    cfg = tmp_path / "cfg.json"
+    cfg.write_text(
+        json.dumps({"d_model": 32, "n_heads": 4, "n_layers": 1, "max_seq_len": 16}),
+        encoding="utf-8",
+    )
+    resolved = _resolve_model_config(config_path=cfg, checkpoint_dir=None, vocab_size=300)
+    assert resolved["max_seq_len"] == 16
+
+
+def test_retrain_without_split_removes_stale_val_and_evaluation(tmp_path: Path):
+    src_path = str(REPO_ROOT / "src")
+    env = os.environ.copy()
+    env["PYTHONDONTWRITEBYTECODE"] = "1"
+    existing_pythonpath = env.get("PYTHONPATH")
+    env["PYTHONPATH"] = (
+        f"{src_path}{os.pathsep}{existing_pythonpath}" if existing_pythonpath else src_path
+    )
+
+    data_path = REPO_ROOT / "data" / "demo_multilingual.jsonl"
+    train_dir = tmp_path / "run"
+    base_cfg = {
+        "seed": 17,
+        "vocab_size": 320,
+        "d_model": 32,
+        "n_heads": 4,
+        "n_layers": 1,
+        "seq_len": 16,
+        "batch_size": 2,
+        "steps": 2,
+        "learning_rate": 0.0003,
+        "dropout": 0.0,
+    }
+    split_cfg = tmp_path / "split.json"
+    split_cfg.write_text(json.dumps({**base_cfg, "val_fraction": 0.25}), encoding="utf-8")
+    subprocess.run(
+        [
+            sys.executable,
+            "-m",
+            "varion_ai.train",
+            "--data",
+            str(data_path),
+            "--config",
+            str(split_cfg),
+            "--output",
+            str(train_dir),
+        ],
+        cwd=REPO_ROOT,
+        env=env,
+        check=True,
+    )
+    subprocess.run(
+        [
+            sys.executable,
+            "-m",
+            "varion_ai.evaluate",
+            "--checkpoint-dir",
+            str(train_dir),
+        ],
+        cwd=REPO_ROOT,
+        env=env,
+        check=True,
+    )
+    assert (train_dir / "val.jsonl").exists()
+    assert (train_dir / "evaluation.json").exists()
+
+    nosplit_cfg = tmp_path / "nosplit.json"
+    nosplit_cfg.write_text(json.dumps(base_cfg), encoding="utf-8")
+    subprocess.run(
+        [
+            sys.executable,
+            "-m",
+            "varion_ai.train",
+            "--data",
+            str(data_path),
+            "--config",
+            str(nosplit_cfg),
+            "--output",
+            str(train_dir),
+        ],
+        cwd=REPO_ROOT,
+        env=env,
+        check=True,
+    )
+    assert not (train_dir / "val.jsonl").exists()
+    assert not (train_dir / "evaluation.json").exists()
